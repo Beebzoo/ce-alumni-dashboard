@@ -2193,6 +2193,32 @@
             margin-bottom: 2px;
         }
 
+        .story-testimonial-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+            padding: 14px 20px;
+            background: var(--ce-green-primary);
+            color: white;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .story-testimonial-link:hover {
+            background: var(--ce-green-dark);
+            transform: translateY(-1px);
+        }
+
+        .story-testimonial-link i {
+            width: 16px;
+            height: 16px;
+        }
+
 
         /* ============================================
            COUNTRY MODAL
@@ -4057,12 +4083,12 @@
                     <!-- Quote text -->
                 </div>
                 
-                <div class="story-detail">
+                <div class="story-detail" id="storyWhyCESection">
                     <h4><i data-lucide="heart"></i> Why Circular Engineering?</h4>
                     <p id="storyWhyCE"><!-- Why CE text --></p>
                 </div>
-                
-                <div class="story-detail">
+
+                <div class="story-detail" id="storyFavoriteCourseSection">
                     <h4><i data-lucide="book-open"></i> Favorite Course at CE</h4>
                     <p id="storyFavoriteCourse"><!-- Favorite course text --></p>
                 </div>
@@ -4081,10 +4107,15 @@
                         <span id="storyCountry">Country</span>
                     </div>
                 </div>
+
+                <a href="#" id="storyTestimonialLink" class="story-testimonial-link" target="_blank" rel="noopener noreferrer" style="display: none;">
+                    <i data-lucide="external-link"></i>
+                    <span>Read the full testimonial</span>
+                </a>
             </div>
         </div>
     </div>
-    
+
     <!-- Destinations Section -->
     <section class="destinations" id="destinations">
         <div class="section-header">
@@ -5311,9 +5342,25 @@
             document.getElementById('storyStatus').textContent = story.currentStatus;
             document.getElementById('storyUniversity').textContent = story.university;
             document.getElementById('storyQuote').textContent = `"${story.quote}"`;
-            document.getElementById('storyWhyCE').textContent = story.whyCircularEngineering;
-            document.getElementById('storyFavoriteCourse').textContent = story.favoriteCoursesAtCE;
-            
+
+            // Handle "Why CE?" (optional field)
+            const whyCESection = document.getElementById('storyWhyCESection');
+            if (story.whyCircularEngineering) {
+                whyCESection.style.display = 'block';
+                document.getElementById('storyWhyCE').textContent = story.whyCircularEngineering;
+            } else {
+                whyCESection.style.display = 'none';
+            }
+
+            // Handle favorite course (optional field)
+            const favoriteCourseSection = document.getElementById('storyFavoriteCourseSection');
+            if (story.favoriteCoursesAtCE) {
+                favoriteCourseSection.style.display = 'block';
+                document.getElementById('storyFavoriteCourse').textContent = story.favoriteCoursesAtCE;
+            } else {
+                favoriteCourseSection.style.display = 'none';
+            }
+
             // Handle thesis (optional field)
             const thesisSection = document.getElementById('storyThesisSection');
             if (story.thesisTitle) {
@@ -5322,9 +5369,18 @@
             } else {
                 thesisSection.style.display = 'none';
             }
-            
+
             document.getElementById('storyCity').textContent = story.location.city;
             document.getElementById('storyCountry').textContent = story.location.country;
+
+            // Handle external "full testimonial" link (optional field)
+            const testimonialLink = document.getElementById('storyTestimonialLink');
+            if (story.testimonialUrl) {
+                testimonialLink.href = story.testimonialUrl;
+                testimonialLink.style.display = 'flex';
+            } else {
+                testimonialLink.style.display = 'none';
+            }
             
             // Show modal
             modal.classList.add('active');

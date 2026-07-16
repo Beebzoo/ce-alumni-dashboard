@@ -770,24 +770,29 @@ const CE_DATA = {
             quote: "[A quote from this alumnus about their CE experience would appear here]"
         },
         {
-            id: "story-2",
-            name: "[Alumni Name]",
-            photo: "assets/stories/placeholder-chemical.jpg",  // PLACEHOLDER - add real photo
+            id: "story-clara",
+            name: "Clara Benthien",
+            photo: "assets/images/Clara 2.jpeg",
             concentration: "Circular Chemical Engineering",
             concentrationColor: "#14B8A6",
+            graduated: 2025,
             location: {
-                city: "[City]",
-                country: "[Country]",
-                coords: [59.3293, 18.0686]  // Update with actual coordinates
+                city: "Stockholm",
+                country: "Sweden",
+                coords: [59.3293, 18.0686]
             },
-            currentStatus: "[Current Master's Programme]",
-            university: "[University Name]",
-            
-            favoriteCoursesAtCE: "[Alumnus would explain their favorite course and why they enjoyed it]",
-            whyCircularEngineering: "[Alumnus would share why they chose Circular Engineering and what drew them to the programme]",
-            thesisTitle: "[Master's thesis title would go here]",
-            
-            quote: "[A quote from this alumnus about their CE experience would appear here]"
+            currentStatus: "MSc Chemical Engineering for Energy & Environment",
+            university: "KTH Royal Institute of Technology",
+
+            // Full testimonial not yet added — link out to the published story for now.
+            favoriteCoursesAtCE: null,
+            whyCircularEngineering: null,
+            thesisTitle: null,
+
+            quote: "I think of circularity in everything I do — CE taught me life cycle thinking and how to approach everything from a sustainability angle.",
+
+            // External link to the complete testimonial on the FSE alumni website.
+            testimonialUrl: "https://www.maastrichtuniversity.nl/nl/fse-alumni"
         },
         {
             id: "story-3",
