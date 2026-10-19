@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url=https://ce-alumni.nl/">
+  <meta name="robots" content="noindex">
+  <title>CE Alumni Dashboard has moved</title>
+  <script>
+    // Old bookmarks kept their path, so carry it across instead of dropping
+    // everyone on the homepage. /ce-alumni-dashboard/page.html becomes
+    // https://ce-alumni.nl/page.html
+    var path = location.pathname.replace(/^\/ce-alumni-dashboard\/?/, '/');
+    location.replace('https://ce-alumni.nl' + path + location.search + location.hash);
+  </script>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #001C3D; color: #fff;
+      display: flex; min-height: 100vh; align-items: center; justify-content: center; margin: 0; text-align: center; }
+    a { color: #fff; }
+    p { margin: .5em 0; }
+  </style>
+</head>
+<body>
+  <div>
+    <p>CE Alumni Dashboard has moved to ce-alumni.nl</p>
+    <p><a href="https://ce-alumni.nl/">Continue to the new site</a></p>
+  </div>
+</body>
+</html>
